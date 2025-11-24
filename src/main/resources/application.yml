@@ -1,0 +1,59 @@
+spring:
+  # 数据库连接配置（替换为你的 MySQL 信息）
+  datasource:
+    url: jdbc:mysql://localhost:3306/demo_project?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: root       # 你的 MySQL 用户名（默认 root）
+    password: 123456     # 你的 MySQL 密码
+    driver-class-name: com.mysql.cj.jdbc.Driver # MySQL 8.0+ 驱动类名
+
+  # Redis 配置
+  redis:
+    host: localhost # Redis 服务地址（本地部署）
+    port: 6379      # 默认端口
+    password:       # 无密码留空（生产环境需配置密码）
+    database: 0     # 使用第 0 个库
+    lettuce:
+      pool:
+        max-active: 16 # 最大连接数
+        max-idle: 8    # 最大空闲连接
+        min-idle: 4    # 最小空闲连接
+
+  # rabbitmq 配置
+  rabbitmq:
+    host: localhost # RabbitMQ 服务地址（本地部署）
+    port: 5672      # 默认端口
+    username: guest # 默认用户名（生产环境需修改）
+    password: guest # 默认密码（生产环境需修改）
+    virtual-host: / # 默认虚拟主机
+    listener:
+      simple:
+        acknowledge-mode: auto # 消息确认模式（auto：自动确认，简单场景使用）
+        concurrency: 1 # 消费者并发数（可按需调整）
+        max-concurrency: 5 # 最大并发数
+
+jwt:
+  secret: 5A714A3F6E1D4A7D9F3B6E1D4A7D9F3B5A714A3F6E1D4A7D9F3B6E1D4A7D9F3B # 密钥（生产环境需用 32 位随机字符串，可通过 Hutool 生成）
+  expiration: 864000000 # Token 有效期（10天，单位：毫秒）
+  token-header: Authorization # 请求头名称（前端携带 Token 时用此头）
+  token-prefix: Bearer # Token 前缀（格式：Bearer xxxxxx）
+
+# Spring Security 配置（可选，默认关闭跨域等）
+security:
+  user:
+    enabled: false # 关闭默认用户
+
+# MyBatis-Plus 配置（核心）
+mybatis-plus:
+  type-aliases-package: com.example.demo.entity  # 实体类包名（简化别名）
+  global-config:
+    db-config:
+      id-type: auto                              # 主键自增（与数据库表匹配）
+      table-underline: true                      # 下划线转驼峰（如 category_id → categoryId）
+  configuration:
+    map-underscore-to-camel-case: true           # 开启下划线转驼峰
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 控制台打印 SQL（开发环境）
+    return-instance-for-empty-row: true          # 空结果返回空对象（避免空指针）
+
+# 服务器配置（可选，默认 8080 端口）
+server:
+  port: 8080
